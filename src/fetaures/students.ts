@@ -55,7 +55,25 @@ export const deleteStudent = createAsyncThunk(
   }
 );
 
-
+export const addStudent = createAsyncThunk(
+  "students/add",
+  async (student: Omit<Student,"id">, thunkAPI) => {
+    try {
+      let response = await fetch(`http://localhost:4000/api/v1/students`, {
+        method: "POST",
+        body: JSON.stringify(student),
+        headers:{
+          'Content-Type':"Application/json"
+        }
+      });
+      let { data } = await response.json();
+      if (response.ok) return data.newStudent as Student;
+      throw new Error("Error adding student");
+    } catch {
+      return thunkAPI.rejectWithValue("failed to add student");
+    }
+  }
+);
 
 export const studentSlice = createSlice({
   name: "students",
@@ -63,21 +81,10 @@ export const studentSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(loadStudents.pending, (state__) => {
-        state__.loading = true;
-      })
-      .addCase(loadStudents.rejected, (state__) => {
-        state__.loading = true;
-      })
+
       .addCase(loadStudents.fulfilled, (state__, action) => {
         state__.loading = false;
         state__.students = action.payload;
-      })
-      .addCase(deleteStudent.pending, (state__) => {
-        state__.loading = true;
-      })
-      .addCase(deleteStudent.rejected, (state__, action) => {
-        state__.error = action.payload as string;
       })
       .addCase(deleteStudent.fulfilled, (state__, action) => {
         state__.students = state__.students.filter(
@@ -85,7 +92,25 @@ export const studentSlice = createSlice({
         );
         state__.loading = false;
         state__.error = null;
-      });
+      })
+      .addCase(addStudent.fulfilled, (state__, action) => {
+        state__.error = null;
+        state__.loading = false;
+        state__.students.push(action.payload);
+      })
+      .addMatcher(
+        (action): action is any => action.type.endsWith("/pending"),
+        (state__) => {
+          state__.loading = true;
+        }
+      )
+      .addMatcher(
+        (action): action is any => action.type.endsWith("/rejected"),
+        (state__, action) => {
+          state__.loading = false;
+          state__.error = action.payload as string;
+        }
+      );
   },
 });
 export const {} = studentSlice.actions;

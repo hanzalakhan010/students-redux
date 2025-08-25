@@ -39,7 +39,7 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
       <div>
         <h3 className="text-sm font-semibold text-gray-700 mb-2">Courses</h3>
         <ul className="space-y-2">
-          {student.courses.map((course, index) => (
+          {student?.courses?.map((course, index) => (
             <li
               key={index}
               className="flex justify-between items-center bg-gray-50 px-3 py-2 rounded-lg"
@@ -51,7 +51,11 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
             </li>
           ))}
         </ul>
+        <div className='flex p-2 gap-1 justify-center'>
+
+        <Button>Edit</Button>
         <Button type='reset' onClick={handleDelete}>Delete</Button>
+        </div>
       </div>
     </div>
   )

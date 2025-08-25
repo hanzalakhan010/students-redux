@@ -2,6 +2,9 @@ import { useState } from 'react'
 import Button from './Button'
 import Drawer from './Drawer'
 import Input from './Input'
+import { useDispatch } from 'react-redux'
+import { type AppDispatch } from '../app/store'
+import { addStudent } from '../fetaures/students'
 
 interface StudentDrawerProps {
   open: boolean
@@ -9,10 +12,12 @@ interface StudentDrawerProps {
 }
 
 const StudentDrawer: React.FC<StudentDrawerProps> = ({ open, onClose }) => {
+  const dispatch = useDispatch<AppDispatch>()
   const [formData, setFormData] = useState({
     name: '',
-    age: '',
+    age: 0,
     major: '',
+    courses: []
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -24,9 +29,10 @@ const StudentDrawer: React.FC<StudentDrawerProps> = ({ open, onClose }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('fromData', formData)
+    // console.log('fromData', formData)
+    dispatch(addStudent(formData))
     onClose()
-    setFormData({ name: '', age: '', major: '' })
+    setFormData({ name: '', age: 0, major: '', courses: [] })
   }
 
   return (
