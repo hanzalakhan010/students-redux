@@ -1,4 +1,8 @@
 import React from 'react'
+import Button from './Button'
+import { useDispatch } from 'react-redux'
+import { type AppDispatch } from '../app/store'
+import { deleteStudent } from '../fetaures/students'
 
 interface Course {
   courseName: string
@@ -14,6 +18,10 @@ interface Student {
 }
 
 const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
+  const dispatch = useDispatch<AppDispatch>()
+  function handleDelete() {
+    dispatch(deleteStudent(student.id))
+  }
   return (
     <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
       {/* Header */}
@@ -43,7 +51,7 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
             </li>
           ))}
         </ul>
-        <button>Delete</button>
+        <Button type='reset' onClick={handleDelete}>Delete</Button>
       </div>
     </div>
   )

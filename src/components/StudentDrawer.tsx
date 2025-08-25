@@ -40,16 +40,17 @@ const StudentDrawer: React.FC<StudentDrawerProps> = ({ open, onClose }) => {
           onChange={handleChange}
         />
         <Input
-          label="Email"
-          name="email"
-          placeholder="Enter student email"
+          label="Age"
+          name="age"
+          placeholder="Enter student age"
           value={formData.age}
+          type='number'
           onChange={handleChange}
         />
         <Input
-          label="Roll Number"
-          name="rollNumber"
-          placeholder="Enter roll number"
+          label="Major"
+          name="major"
+          placeholder="Enter student major"
           value={formData.major}
           onChange={handleChange}
         />
