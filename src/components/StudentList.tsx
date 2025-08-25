@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
 import { Loader2, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '../app/store'
 import { loadStudents } from '../fetaures/students'
 import StudentCard from './StudentCard'
-import Button from './Button'
 import StudentDrawer from './StudentDrawer'
+import Button from './ui/Button'
 
 const StudentsList: React.FC = () => {
     const { students, loading } = useSelector(
@@ -32,7 +32,7 @@ const StudentsList: React.FC = () => {
             <div className="flex justify-between items-center mb-6">
                 <h1 className="text-2xl font-bold text-gray-800">Students Result</h1>
                 <Button variant="outline" onClick={() => setDrawerOpen(true)}>
-                    Add New Student
+                    <Plus /> Add New Student
                 </Button>
             </div>
 

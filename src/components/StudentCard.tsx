@@ -1,8 +1,8 @@
 import React from 'react'
-import Button from './Button'
 import { useDispatch } from 'react-redux'
 import { type AppDispatch } from '../app/store'
 import { deleteStudent } from '../fetaures/students'
+import Button from './ui/Button'
 
 interface Course {
   courseName: string
@@ -53,8 +53,8 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
         </ul>
         <div className='flex p-2 gap-1 justify-center'>
 
-        <Button>Edit</Button>
-        <Button type='reset' onClick={handleDelete}>Delete</Button>
+          <Button>Edit</Button>
+          <Button type='reset' onClick={handleDelete}>Delete</Button>
         </div>
       </div>
     </div>

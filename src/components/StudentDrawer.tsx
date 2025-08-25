@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import Button from './Button'
-import Drawer from './Drawer'
-import Input from './Input'
 import { useDispatch } from 'react-redux'
 import { type AppDispatch } from '../app/store'
 import { addStudent } from '../fetaures/students'
+import Button from './ui/Button'
+import Drawer from './ui/Drawer'
+import Input from './ui/Input'
 
 interface StudentDrawerProps {
   open: boolean
