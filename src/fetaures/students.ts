@@ -1,11 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import { type PayloadAction } from "@reduxjs/toolkit";
-
-interface Course {
+export type Course = {
   courseName: string;
   grade: string;
-}
+};
 export interface Student {
   id: number;
   name: string;
@@ -57,14 +55,14 @@ export const deleteStudent = createAsyncThunk(
 
 export const addStudent = createAsyncThunk(
   "students/add",
-  async (student: Omit<Student,"id">, thunkAPI) => {
+  async (student: Omit<Student, "id">, thunkAPI) => {
     try {
       let response = await fetch(`http://localhost:4000/api/v1/students`, {
         method: "POST",
         body: JSON.stringify(student),
-        headers:{
-          'Content-Type':"Application/json"
-        }
+        headers: {
+          "Content-Type": "Application/json",
+        },
       });
       let { data } = await response.json();
       if (response.ok) return data.newStudent as Student;
