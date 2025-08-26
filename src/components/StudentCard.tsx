@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import { type AppDispatch } from '../app/store'
 import { deleteStudent } from '../fetaures/students'
 import Button from './ui/Button'
+import { Link } from 'react-router'
 
 interface Course {
   courseName: string
@@ -28,7 +29,7 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
       <div className="mb-3">
         <h2 className="text-xl font-semibold text-gray-900">{student.name}</h2>
         <p className="text-sm text-gray-500">
-          Age {student.age} • {student.major}
+          Age : {student.age} • Major : {student.major}
         </p>
       </div>
 
@@ -37,8 +38,8 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
 
       {/* Courses */}
       <div>
-        <h3 className="text-sm font-semibold text-gray-700 mb-2">Courses</h3>
-        <ul className="space-y-2">
+        <h3 className="text-sm font-semibold text-gray-700 mb-2">Enrolled Courses : {student?.courses?.length}</h3>
+        {/* <ul className="space-y-2">
           {student?.courses?.map((course, index) => (
             <li
               key={index}
@@ -50,10 +51,16 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
               </span>
             </li>
           ))}
-        </ul>
+        </ul> */}
         <div className='flex p-2 gap-1 justify-center'>
 
-          <Button>Edit</Button>
+          <Link
+            to={`/student/${student.id}`}
+            className="inline-block px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium 
+             hover:bg-blue-700 transition-colors duration-200 shadow-sm"
+          >
+            Edit
+          </Link>
           <Button type='reset' onClick={handleDelete}>Delete</Button>
         </div>
       </div>
