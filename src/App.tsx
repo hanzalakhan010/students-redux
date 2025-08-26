@@ -1,7 +1,7 @@
 import './App.css'
-import Footer from './components/Footer'
-import Navbar from './components/Navbar'
 import StudentsList from './components/StudentList.tsx'
+import Footer from './components/ui/Footer.tsx'
+import Navbar from './components/ui/Navbar.tsx'
 
 function App() {
   return (
